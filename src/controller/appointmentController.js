@@ -196,6 +196,18 @@ const getCleanServiceById = async (req, res, next) => {
  */
 const postAppointment = async (req, res, next) => {
   try {
+    const texto = req.body.observations;
+    if (texto.toUpperCase().includes('TEST') || texto.toUpperCase().includes('PRUEBA')) {
+      const ip = req.ip;
+      const fecha = new Date();
+      console.warn(`${fecha} IP bloqueada: ${ip}`);
+
+      return res.status(422).json({
+        status: "error",
+        reason: "Modo pruebas denegado"
+      });
+    }
+
     const id_appointment = await createAppointment(req.body);
     const newAppointment = await findAppointmentById(id_appointment);
 
